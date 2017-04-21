@@ -1,0 +1,1 @@
+To create a module using the AMMDK, plug stuff into the AMMDK [Development Hardware](https://github.com/AdvancedModularManikin/development-kit/wiki/Hardware-Platform) and program it using the AMMDK [Software Library](https://github.com/AdvancedModularManikin/development-kit/wiki/Software-Library).
