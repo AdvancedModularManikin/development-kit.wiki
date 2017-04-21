@@ -4,4 +4,4 @@
 
 [Software Library](https://github.com/AdvancedModularManikin/development-kit/wiki/Software-Library)
 
-[AMM Linux](https://github.com/AdvancedModularManikin/development-kit/wiki/Linux-Distro)
+[AMMDK Linux](https://github.com/AdvancedModularManikin/development-kit/wiki/Linux-Distro)
