@@ -1,1 +1,1 @@
-We're going to need to maintain our own Linux distro, sadly.
+We will be using [The Yocto Project](https://www.yoctoproject.org) to maintain a custom Linux distro for the AMMDK.
