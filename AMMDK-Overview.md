@@ -1,8 +1,10 @@
 ![Architecture](https://github.com/AdvancedModularManikin/development-kit/blob/master/AMMDK_Architecture.jpg)
 
-**Without further ado, and on behalf on the entire AMM engineering team -  I'd like everybody to meet Big.Little.TINY - our BLT Sandwich Architecture.**
 
 # BLT
+
+Without further ado, and on behalf on the entire AMM engineering team -  I'd like everybody to meet Big.Little.TINY - our BLT Sandwich Architecture.
+
 ## Big.Little
 **Hardware overview**
 Embedded Linux (Debian 9) running on top of an ARM64 processor (we don't care which but we are currently using Snapdragons because they happen to be easily available) We are very interested in the iMX.8 and it will likely be what we use long term - however in the short term to get the ball rolling we use what we can get our hands on. 
@@ -83,5 +85,4 @@ Since all the designs for the carrier board will be released open source - we an
 Since we open source all our software and hardware (and are making it deliberately not too dependent on any specific vendor) - a manufacturer could use a different SoM or design their own embedded computing solution and compile our code + stack for it. 
 
 They would loose the benefit of the tools we develop to make AMMDK easy to use - but would have full control. We also suspect that since everything is C++ , you wouldn't necessarily even have to stay on ARM and with some tweaks here and there - get it to compile on pretty much whatever you wanted. 
-
 
