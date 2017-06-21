@@ -1,1 +1,1 @@
-Prepared by Matthew Pang (GitHub.com/matthewpang) Updated : June 21, 2017 Entropic Engineering LLC 2017
+_
