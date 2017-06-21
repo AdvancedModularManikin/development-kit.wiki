@@ -43,7 +43,7 @@ The TINY(s) run FreeRTOS that has services that do things like :
 # Hardware Stackup
 
 ## AMMDK Hardware
-**Definition : SoM + Carrier Board = AMM Development Kit (AMMDK) **
+_Definition : SoM + Carrier Board = AMM Development Kit (AMMDK)_
 
 External Power & External Data - PoE (802.3at and 802.3bt)
 Since we are running DDS as our middleware layer and RTPS as our wire protocol we need an ethernet connection. Conveniently PoE handles power for us as well. We intend on adopting the PoE 802.3bt (50-100W) standard that is coming along very nicely. In the mean time we will default to  using "normal" 802.3at (20-30W) unless a module has significant power demands at which point we might use some of the newer 802.3bt stuff.
