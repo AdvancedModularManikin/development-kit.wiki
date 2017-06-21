@@ -99,6 +99,6 @@ Since we open source all our software and hardware (and are making it deliberate
 
 They would loose the benefit of the tools we develop to make AMMDK easy to use - but would have full control. We also suspect that since everything is C++ , you wouldn't necessarily even have to stay on ARM and with some tweaks here and there - get it to compile on pretty much whatever you wanted.
 
-Prepared by Matthew Pang (GitHub.com/matthewpang) 
-Updated : June 21, 2017
-Entropic Engineering LLC 2017
+> Prepared by Matthew Pang (GitHub.com/matthewpang) 
+> Updated : June 21, 2017
+> Entropic Engineering LLC 2017
