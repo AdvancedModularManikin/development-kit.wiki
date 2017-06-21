@@ -1,6 +1,6 @@
-Without further ado and on behalf on the entire AMM engineering team -  I'd like everybody to meet Big.Little.TINY - our BLT Sandwich Architecture. 
-
 ![Architecture](https://github.com/AdvancedModularManikin/development-kit/blob/master/AMMDK_Architecture.jpg)
+
+**Without further ado, and on behalf on the entire AMM engineering team -  I'd like everybody to meet Big.Little.TINY - our BLT Sandwich Architecture. **
 
 # BLT
 ## Big.Little
@@ -83,6 +83,5 @@ Since all the designs for the carrier board will be released open source - we an
 Since we open source all our software and hardware (and are making it deliberately not too dependent on any specific vendor) - a manufacturer could use a different SoM or design their own embedded computing solution and compile our code + stack for it. 
 
 They would loose the benefit of the tools we develop to make AMMDK easy to use - but would have full control. We also suspect that since everything is C++ , you wouldn't necessarily even have to stay on ARM and with some tweaks here and there - get it to compile on pretty much whatever you wanted. 
-
 
 
