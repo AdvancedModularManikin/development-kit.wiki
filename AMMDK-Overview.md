@@ -1,6 +1,6 @@
 ![Architecture](https://github.com/AdvancedModularManikin/development-kit/blob/master/AMMDK_Architecture.jpg)
 
-**Without further ado, and on behalf on the entire AMM engineering team -  I'd like everybody to meet Big.Little.TINY - our BLT Sandwich Architecture. **
+** Without further ado, and on behalf on the entire AMM engineering team -  I'd like everybody to meet Big.Little.TINY - our BLT Sandwich Architecture. **
 
 # BLT
 ## Big.Little
