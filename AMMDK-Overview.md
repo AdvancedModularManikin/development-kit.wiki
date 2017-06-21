@@ -23,7 +23,7 @@ With this change in mind - our stack is designed to make it as easy as possible 
 ## TINY(s)
 **Hardware**
 
-Generally - a lower powered micro controller with the necessary peripherals to run our real time stuff. We have decided that we will use the ARM Coretex M4 family of processors because that is easily available now but are keeping an eye on the M7 and M33 families as they develop. 
+Generally - a lower powered micro controller with the necessary peripherals to run our real time stuff. We have decided that we will use the ARM Cortex M4 family of processors because that is easily available now but are keeping an eye on the M7 and M33 families as they develop. 
 
 We are currently using the NXP K66 . We are supporting debug/firmware uploading to Tiny (via a NXP K26 uC that is connected to Big.Little via a USB interface) 
 
