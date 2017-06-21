@@ -39,7 +39,7 @@ The TINY(s) run FreeRTOS that has services that do things like :
 1) Communications library to talk with Big.Little
 2) Any real time control loop stuff
 3) Sensor/actuator/peripheral handling 
-4) Future - we are investigating special versions of DDS that runs on TINY directly for very simple modules to drive down overall cost 
+4) Future - we are investigating special versions of DDS that run on TINY directly for very simple modules to drive down overall cost 
 
 > Final Side Note : The NXP iMX8 would include the entire BLT stack on one chip as opposed to needing to house TINY on the carrier board - for this reason I am very excited to use it ASAP.
 
