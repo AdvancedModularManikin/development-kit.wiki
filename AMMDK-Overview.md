@@ -74,14 +74,17 @@ We will provide a wrapper around DDS and a wrapper around the Big.Little<->TINY 
  
 # Module Specific Hardware Options -  i.e. The Sandwich Menu 
 **Choice 1) Application Board  + AMMDK**
+
 This will be a simple board with just the necessary electronics for the module (e.g drivers/signal filters/DC/DC converters to generate any specific voltage rails) that will plug into the Carrier Board via an interconnect. 
 
 We envision this being a lower cost and simpler board (e.g  a simple 2 layer job) for module vendors that are producing smaller quantities, simple modules, or lack the engineering budget/capability to  customize the carrier board .
 
 **Choice 2) Customize Carrier Board + SoM**
+
 Since all the designs for the carrier board will be released open source - we anticipate high volume folks / those tight physical envelope designs (and the resources to back it) may want to customize their own carrier board.
 
 **Choice 3) Build your own (sandwich bar ; - P )**
+
 Since we open source all our software and hardware (and are making it deliberately not too dependent on any specific vendor) - a manufacturer could use a different SoM or design their own embedded computing solution and compile our code + stack for it. 
 
 They would loose the benefit of the tools we develop to make AMMDK easy to use - but would have full control. We also suspect that since everything is C++ , you wouldn't necessarily even have to stay on ARM and with some tweaks here and there - get it to compile on pretty much whatever you wanted. 
