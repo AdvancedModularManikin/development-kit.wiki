@@ -73,7 +73,7 @@ AMMDK will consistent of the hardware and a series of libraries to abstract away
 We will provide a wrapper around DDS and a wrapper around the Big.Little<->TINY communications layer in order to make life easy. We will also provide developer tools (like the build + programming) toolchain for both the SoM and TINY as well as lots of examples in order to ensure folks can boot up AMMDK, write some code and easily make with the DER BLINKENLICHTEN . 
  
 # Module Specific Hardware Options -  i.e. The Sandwich Menu 
-**Choice 1) Application Board  + AMMDK **
+**Choice 1) Application Board  + AMMDK**
 This will be a simple board with just the necessary electronics for the module (e.g drivers/signal filters/DC/DC converters to generate any specific voltage rails) that will plug into the Carrier Board via an interconnect. 
 
 We envision this being a lower cost and simpler board (e.g  a simple 2 layer job) for module vendors that are producing smaller quantities, simple modules, or lack the engineering budget/capability to  customize the carrier board .
