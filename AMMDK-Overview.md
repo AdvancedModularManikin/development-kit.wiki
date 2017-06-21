@@ -3,7 +3,7 @@
 
 # BLT
 
-Without further ado, and on behalf on the entire AMM engineering team -  I'd like everybody to meet Big.Little.TINY - our BLT Sandwich Architecture.
+Without further ado, and on behalf of the entire AMM engineering team -  I'd like everybody to meet Big.Little.TINY - our BLT Sandwich Architecture.
 
 ## Big.Little
 **Hardware overview**
