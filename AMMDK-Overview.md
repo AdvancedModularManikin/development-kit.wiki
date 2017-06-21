@@ -40,9 +40,6 @@ The TINY(s) run FreeRTOS that has services that do things like :
 
 # Hardware Stackup
 
-We envision the hardware stack to look something like this 
-
-
 ## AMMDK Hardware
 **Definition : SoM + Carrier Board = AMM Development Kit (AMMDK) **
 
