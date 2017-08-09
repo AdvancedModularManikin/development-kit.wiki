@@ -8,4 +8,3 @@ Message format:
     Frame N: CRC-16
 
 When one side has no data to send, it repeats the frame 0xAA, 0x00.
-Master keeps the channel open until the longer of the two messages is sent.
