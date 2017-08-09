@@ -7,4 +7,4 @@ Message format:
     Frame 3 - N-1: Data
     Frame N: CRC-16
 
-When one side has no data to send, it repeats the frame 0xAA, 0x00.
+When one side has no data to send, it repeats the frame: `0xAA | 0x00`
