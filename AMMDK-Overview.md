@@ -1,4 +1,4 @@
-![Architecture](https://github.com/AdvancedModularManikin/development-kit/blob/master/AMMDK_Architecture.jpg)
+![Architecture](https://github.com/AdvancedModularManikin/development-kit/blob/master/diagrams/AMMDK_Architecture.jpg)
 
 
 # BLT
