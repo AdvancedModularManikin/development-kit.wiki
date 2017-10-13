@@ -5,7 +5,7 @@
 
 big.Little.TINY: The BLT Sandwich Architecture.
 
-## big.Little ([By ARM®](https://www.arm.com/products/processors/technologies/biglittleprocessing.php))
+## big.Little ([By ARM](https://www.arm.com/products/processors/technologies/biglittleprocessing.php))
 **Hardware overview**
 
 Embedded Linux (Debian 9) running on top of an ARM64 processor (we don't care which but we are currently using Snapdragons because they happen to be easily available) We are very interested in the iMX.8 and it will likely be what we use long term - however in the short term to get the ball rolling we use what we can get our hands on. 
