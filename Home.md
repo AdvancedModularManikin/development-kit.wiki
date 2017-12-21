@@ -1,4 +1,6 @@
-### [AMMDK Overview](https://github.com/AdvancedModularManikin/development-kit/wiki/AMMDK-Overview)
+## Getting Started
+
+[AMMDK Hardware Overview](https://github.com/AdvancedModularManikin/development-kit/wiki/AMMDK-Hardware-Overview)
 
 [Module Creation](https://github.com/AdvancedModularManikin/development-kit/wiki/Module-Creation)
 
