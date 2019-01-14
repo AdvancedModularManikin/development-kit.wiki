@@ -1,7 +1,10 @@
 ![Architecture](https://github.com/AdvancedModularManikin/development-kit/blob/master/diagrams/AMMDK_Architecture.jpg)
 
+# Introduction
 
-# BLT
+The Advanced Modular Manikin Development Kit (AMMDK) was created to help ease development of new hardware that is compatible with the Advanced Modular Manikin (AMM) standard.
+
+# Hardware Architecture: The BLT
 
 big.Little.TINY: The BLT Sandwich Architecture.
 
