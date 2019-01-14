@@ -6,7 +6,7 @@
 
 1) While the standard is still in development, all module code is being developed in [one repository](https://github.com/AdvancedModularManikin/DDS).
 
-1) Information on installing & build the module examples is [available here](https://github.com/AdvancedModularManikin/DDS/blob/master/AMM_Modules/).
+1) Information on installing & build the module examples is available in the aforementioned repository [here](https://github.com/AdvancedModularManikin/DDS/blob/master/AMM_Modules/).
 
 ## Questions?
 
