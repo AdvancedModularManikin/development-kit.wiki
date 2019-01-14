@@ -1,3 +1,5 @@
+# *UNDER REVISION*
+
 ![Architecture](https://github.com/AdvancedModularManikin/development-kit/blob/master/diagrams/AMMDK_Architecture.jpg)
 
 # Introduction
