@@ -1,101 +1,45 @@
-# *UNDER REVISION*
-
 ![Architecture](https://github.com/AdvancedModularManikin/development-kit/blob/master/diagrams/AMMDK_Architecture.jpg)
 
 # Introduction
+The Advanced Modular Manikin Development Kit (AMMDK) was created to help ease development of new hardware that is compatible with the Advanced Modular Manikin (AMM) standard. The AMMDK generally consists of two main components, the Common Compute Board and the Software Library. To access external hardware peripherals such as sensors and actuators, a third, application-specific component is required, the Application Board.
 
-The Advanced Modular Manikin Development Kit (AMMDK) was created to help ease development of new hardware that is compatible with the Advanced Modular Manikin (AMM) standard.
+# AMMDK Common Compute Board Architecture
+The AMMDK-CCB features an Arm64 System on Module (Snapdragon 820E) running embedded Linux connected via SPI to an Arm Cortex M4 microcontroller (K66F) for external hardware peripherals. Additionally, a second, lower-powered Cortex M4 MCU (kK20) is connected to both the k66f as well as the Snapdragon to enable real-time execution control of the k66f, which greatly facilitates in development and debugging.
 
-# Hardware Architecture: The BLT
+Because Arm SoCs feature a hardware architecture known as [big.LITTLE](https://developer.arm.com/technologies/big-little), we've dubbed the K66F as 'Tiny' for convenience (and amusement).
 
-big.Little.TINY: The BLT Sandwich Architecture.
+## Snapdragon 820E SoM
+The AMMDK-CCB is built around the “Qualcomm® Snapdragon™ 820E high performance embedded platform”, which is designed to provide powerful, energy-efficient, multi-core processing for the next generation of embedded computing applications, with manufacturer support until at least 2025.
 
-## big.Little ([By ARM](https://www.arm.com/products/processors/technologies/biglittleprocessing.php))
-**Hardware overview**
+## Tiny MCU
+To interface with hardware peripherals and enable real-time control, the AMMDK-CCB includes the Kinetis® K66 microcontroller built on the Arm® Cortex®-M4F core. It features connectivity to nearly any hardware peripheral with support for common electrical protocols such as I²C, SPI, CAN, UART, USB, and Ethernet, along with standard GPIO. The Tiny MCU communicate with Snapdragon SoM via SPI (at 50 MHz).
 
-Embedded Linux (Debian 9) running on top of an ARM64 processor (we don't care which but we are currently using Snapdragons because they happen to be easily available) We are very interested in the iMX.8 and it will likely be what we use long term - however in the short term to get the ball rolling we use what we can get our hands on. 
+The K66F was selected because of it's many features as well as broader community support. The chip is used in several other open-source hardware projects and, thus, there is a lot of open-source software available for it. Most notably, the [Teensy 3.6](https://www.pjrc.com/teensy/) development board uses the same chip and features many compatible open source software libraries provided by it's creator, [Paul Stoffregen](https://github.com/PaulStoffregen).
 
-With this change in mind - our stack is designed to make it as easy as possible to swap processors/vendors (as long as they are within the armv8/aarch64 platform) . 
+## Debug MCU
+In order to ease the complex burden of embedded software development, the AMMDK-CCB also features a Kinetis® K20 microcontroller configured solely to provide real-time debugging of the Tiny MCU. The Debug MCU is running OpenOCD and requires no direct programming from users.
 
-**Software overview**
+# AMMDK Software Overview
 
-1) DDS/RTPS as our middleware layer
-2) Higher level module business logic services
-3) Communications service to talk to TINY
-4) Physiology engine service (optional as needed)
-5) Sim state manager/engine (optional as needed) 
+## AMMDK Linux
+The Snapdragon SoM runs embedded Linux, modified to support the AMMDK-CCB hardware, as its OS. Specifically, AMMDK Linux is built on Debian 9 "Stretch", which will provide support for the Arm64 architecture through June of 2022.
 
-## TINY(s)
-**Hardware**
+## AMM Application
+Every module needs to communicate as described by the AMM standard. This is most easily accomplished by writing an application that run in the Linux environment, as there are libraries and examples available. The application will usually contain all logic for communication with the rest of the AMM, as well as the higher level behavior and 'business rules' for the module.
 
-Generally - a lower powered micro controller with the necessary peripherals to run our real time stuff. We have decided that we will use the ARM Cortex M4 family of processors because that is easily available now but are keeping an eye on the M7 and M33 families as they develop. 
+For AMMDK modules with relatively simple hardware peripherals and controls, the AMM application can leverage the ['Remote Control' API](https://github.com/AdvancedModularManikin/spi_proto/blob/master/readme.md) in the [[AMMDK Software Library|Software-Library]] and write all of their hardware control code directly in the application, removing the need to write custom code for the Tiny MCU (K66F). 
 
-We are currently using the NXP K66 . We are supporting debug/firmware uploading to Tiny (via a NXP K26 uC that is connected to Big.Little via a USB interface) 
+## AMM Core Software
+During module development, it is frequently convenient to have the AMM Core Software readily available for testing. The AMMDK comes with this software pre-installed, and has more than enough computational power to run the complete Core Software stack alongside nearly any module AMM application.
 
-The Tiny(s) communicate with big.Little via a serial interface (currently a 50 MHz SPI channel for each Tiny). We are running a serial communications protocol on top of SPI that should do all the things you would expect said serial protocol do (error correction codes/serialization/checksums/standardized message(s) etc. - the usual stuff). 
+## Tiny MCU Software
+The [[AMMDK Software Library|Software-Library]] components running on the Tiny MCU are built on the open source [FreeRTOS](https://www.freertos.org/). The software library abstracts the SPI communication between the Snapdragon SoM and Tiny MCU into two different modalities, a lower-level Datagram API, and a high-level Remote API.
 
-> We selected the K66 because it meets all our feature requirements and there is a *huge* library of software out there for it as it is part of several other open source hardware projects (the biggest is likely [Paul Stoffregen][https://github.com/PaulStoffregen] and his Teensy 3.5/3.6). Also Paul is an awesome person and open sources almost all his stuff.
-
-
-**Software**
-
-The TINY(s) run FreeRTOS that has services that do things like :
-1) Communications library to talk with Big.Little
-2) Any real time control loop stuff
-3) Sensor/actuator/peripheral handling 
-4) Future - we are investigating special versions of DDS that run on TINY directly for very simple modules to drive down overall cost 
-
-> Final Side Note : The NXP iMX8 would include the entire BLT stack on one chip as opposed to needing to house TINY on the carrier board - for this reason we are very excited to use it ASAP.
+The [Remote API](https://github.com/AdvancedModularManikin/spi_proto/blob/master/readme.md) provides the ability to control many hardware peripherals from the AMM application, as described above. Additionally, AMMDK Software Library provides a lower-level [Datagram API](https://github.com/AdvancedModularManikin/spi_proto/blob/master/datagram.md) to enable robust SPI communication for modules that need more sophisticated access to the Tiny MCU, such as real-time control or connecting directly via a low-level electrical protocol. The Datagram API provides error-checking and reliability guarantees, preventing data loss in all but the most extreme circumstances. The Remote API is built using the Datagram API
 
 
-# Hardware Stackup
+# Application Board
+The AMMDK-CCB is designed to provide a standard computational and communications platform for module development. However, connecting to hardware peripherals necessitates additional electronics to ensure electrical compatibility between the Tiny MCU and the peripheral. One of the design goals of the AMMDK-CCB is to help simplify the creation of this additional component. Thus, the Application Board needs only to be a simple board with just the necessary electronics for the module (e.g drivers/signal filters/DC/DC converters to generate any specific voltage rails) that will plug into the AMMDK-CCB via an interconnect.
 
-## AMMDK Hardware
-
-_Definition : SoM + Carrier Board = AMM Development Kit (AMMDK)_
-
-### External Power & External Data - PoE (802.3at and 802.3bt)
-
-Since we are running DDS as our middleware layer and RTPS as our wire protocol we need an ethernet connection. Conveniently PoE handles power for us as well. We intend on adopting the PoE 802.3bt (50-100W) standard that is coming along very nicely. In the mean time we will default to using "normal" 802.3at (20-30W) unless a module has significant power demands at which point we might use some of the newer 802.3bt stuff.
-
-### System on Module(SoM)
-
-An arm64 processor with the usual capabilities (memory/gps/wifi/bt/flash etc). Purchased from vendor.
-
-Notably - some SoM vendors have committed to the same physical connector pinout for their family of products (and there are emerging standards that we like) - we are very strongly considering these as an option since that would make future updates to the carrier board much easier and again follows one of our key goals which is to be agile and to not bet on any one vendor/vendors. 
-
-With regards to long term support and parts life span, we recognize that the market is in constant flux, and will likely be for years to come as it develops, so we are remaining agile as possible in our software to allow deployment on new hardware as it becomes available.
-
-### Carrier Board
-
-We are designing a carrier board to house and run our BLT Sandwich. 
-
-The carrier board will have the necessary peripherals and interconnects such as USB, PoE and Ethernet, Serial Interfaces, TTL serial debug terminal, and Application Board Interconnect (see below).
-
-Additionally, an (optionally fitted) "development/testing" breakout header is present on the carrier board that will expose all the fun stuff for folks who are developing on it as well as an (optionally fitted) HDMI port so that if they want - folks can just plug in a monitor and keyboard/mouse and develop directly on the device. 
-
-This will enable the same design (with slight modifications) to be used for design/prototyping and, if folks so desire, direct module integration.
-
-## AMMDK Software
-
-AMMDK will consistent of the hardware and a series of libraries to abstract away the plumbing and make it easy for new folks to develop modules. 
-
-We will provide a wrapper around DDS and a wrapper around the big.Little<->TINY communications layer in order to make life easy. We will also provide developer tools (like the build + programming) toolchain for both the SoM and TINY as well as lots of examples in order to ensure folks can boot up AMMDK, write some code and easily make with [DER BLINKENLICHTEN][https://en.wikipedia.org/wiki/Blinkenlights]. 
- 
-# Module Specific Hardware Options -  a.k.a. The Sandwich Menu 
-
-**Choice 1) Application Board  + AMMDK**
-
-This will be a simple board with just the necessary electronics for the module (e.g drivers/signal filters/DC/DC converters to generate any specific voltage rails) that will plug into the Carrier Board via an interconnect. 
-
-We envision this being a lower cost and simpler board (e.g  a simple 2 layer job) for module vendors that are producing smaller quantities, simple modules, or lack the engineering budget/capability to  customize the carrier board .
-
-**Choice 2) Customize Carrier Board + SoM**
-
-Since all the designs for the carrier board will be released open source - we anticipate high volume folks / those tight physical envelope designs (and the resources to back it) may want to customize their own carrier board.
-
-**Choice 3) Build your own**
-
-Since we open source all our software and hardware (and are making it deliberately not too dependent on any specific vendor) - a manufacturer could use a different SoM or design their own embedded computing solution and compile our code + stack for it. 
-
-They would loose the benefit of the tools we develop to make AMMDK easy to use - but would have full control. We also suspect that since everything is C++ , you wouldn't necessarily even have to stay on ARM and with some tweaks here and there - get it to compile on pretty much whatever you wanted.
+# Hardware Customization
+Because the design for the AMMDK-CCB are open source, companies that anticipate high production volumes or with limited physical envelopes may want to modify the design, create a new layout, and produce their own custom version. With both the AMMDK Linux and Software Libraries also released open source, companies will be able to leverage existing code on custom hardware with only minimal effort.
