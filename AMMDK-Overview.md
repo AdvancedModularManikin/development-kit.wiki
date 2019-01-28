@@ -4,7 +4,7 @@
 The Advanced Modular Manikin Development Kit (AMMDK) was created to help ease development of new hardware that is compatible with the Advanced Modular Manikin (AMM) standard. The AMMDK generally consists of two main components, the Common Compute Board and the Software Library. To access external hardware peripherals such as sensors and actuators, a third, application-specific component is required, the Application Board.
 
 # AMMDK Common Compute Board Architecture
-The AMMDK Common Compute Board (AMMDK-CCB) features an Arm64 System on Module (Snapdragon 820E) running embedded Linux connected via SPI to an Arm Cortex M4 microcontroller (K66F) for external hardware peripherals. Additionally, a second, lower-powered Cortex M4 MCU (kK20) is connected to both the k66f as well as the Snapdragon to enable real-time execution control of the k66f, which greatly facilitates in development and debugging.
+The AMMDK Common Compute Board (AMMDK-CCB) features an Arm64 System on Module (Snapdragon 820E) running embedded Linux connected via SPI to an Arm Cortex M4 microcontroller (K66F) for external hardware peripherals. Additionally, a second, lower-powered Cortex M4 MCU (K20) is connected to both the k66f as well as the Snapdragon to enable real-time execution control of the K66F, which greatly facilitates in development and debugging.
 
 Because Arm SoCs feature a hardware architecture known as [big.LITTLE](https://developer.arm.com/technologies/big-little), we've dubbed the K66F as 'Tiny' for convenience (and amusement).
 
