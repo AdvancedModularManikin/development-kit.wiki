@@ -22,7 +22,7 @@ In order to ease the complex burden of embedded software development, the AMMDK-
 # AMMDK Software Overview
 
 ## AMMDK Linux
-The Snapdragon SoM runs embedded Linux, modified to support the AMMDK-CCB hardware, as its OS. Specifically, AMMDK Linux is built on Debian 9 "Stretch", which will provide support for the Arm64 architecture through June of 2022.
+The Snapdragon SoM runs embedded Linux, modified to support the AMMDK-CCB hardware, as its OS. Specifically, AMMDK Linux is built on Debian 10 "Buster", which will provide support for the Arm64 architecture.
 
 ## AMM Application
 Every module needs to communicate as described by the AMM standard. This is most easily accomplished by writing an application that run in the Linux environment, as there are libraries and examples available. The application will usually contain all logic for communication with the rest of the AMM, as well as the higher level behavior and 'business rules' for the module.
