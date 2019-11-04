@@ -3,22 +3,37 @@
 # Introduction
 The Advanced Modular Manikin Development Kit (AMMDK) was created to help ease development of new hardware that is compatible with the Advanced Modular Manikin (AMM) standard. The AMMDK generally consists of two main components, the Common Compute Board and the Software Library. To access external hardware peripherals such as sensors and actuators, a third, application-specific component is required, the Application Board.
 
-# AMMDK Common Compute Board Architecture
-The AMMDK Common Compute Board (AMMDK-CCB) features an Arm64 System on Module (Snapdragon 820E) running embedded Linux connected via SPI to an Arm Cortex M4 microcontroller (K66F) for external hardware peripherals. Additionally, a second, lower-powered Cortex M4 MCU (K20) is connected to both the k66f as well as the Snapdragon to enable real-time execution control of the K66F, which greatly facilitates in development and debugging.
+In AMM, modules are required to communicate via the Data Distribution System (DDS) Interoperability Real-Time Publish Subscribe (DDSI-RTPS) protocol. RTPS is a high-level wire protocol which uses UDP/IP as its transport layer. Modules providing any sort of physical interactivity also need low-level control of arbitrary hardware sensors and actuators. Additionally, AMM segment modules – those comprising the physical body of the patient – must be powered via Power over Ethernet (PoE).  The AMMDK is designed to provide tools and resources to help module developers meet these requirements.
 
-Because Arm SoCs feature a hardware architecture known as [big.LITTLE](https://developer.arm.com/technologies/big-little), we've dubbed the K66F as 'Tiny' for convenience (and amusement).
+# AMMDK Hardware Features
+![AMMDK-CCB Block Diagram](https://github.com/AdvancedModularManikin/development-kit/blob/master/diagrams/AMMDK_Block.png)
 
-## Snapdragon 820E SoM
-The AMMDK-CCB is built around the “Qualcomm® Snapdragon™ 820E high performance embedded platform”, which is designed to provide powerful, energy-efficient, multi-core processing for the next generation of embedded computing applications, with manufacturer support until at least 2025.
+The AMMDK Common Compute Board (AMMDK-CCB) provides a variety of hardware features designed to meet the needs of even the most complex of AMM Modules. The AMMDK-CCB is able to connect to a wide variety of embedded electronics protocols and peripherals via the on-board NXP Kinetis® K66 microcontroller (MCU), built on the Arm® Cortex®-M4F core. In order to connect with the rest of AMM via RTPS, as well as running sophisticated business logic, the AMMDK-CCB includes an Intrinsyc's Open-Q™ 820Pro μSOM (Micro System on Module) based on the Qualcomm® Snapdragon™ 820E platform, running Embedded Linux. Finally, the AMMDK-CCB is fully IEEE 802.3bt PoE compliant, enabling it to draw up to 75W from PoE, and provide that power to attached peripherals.
 
-## Tiny MCU
-To interface with hardware peripherals and enable real-time control, the AMMDK-CCB includes the Kinetis® K66 microcontroller built on the Arm® Cortex®-M4F core. It features connectivity to nearly any hardware peripheral with support for common electrical protocols such as I²C, SPI, CAN, UART, USB, and Ethernet, along with standard GPIO. The Tiny MCU communicate with Snapdragon SoM via SPI (at 50 MHz).
+## Microcontroller (MCU)
+The AMMDK-CCB includes the K66 MCU, which provides connectivity to a plethora of analog and digital communication protocols, as well as instrumentation for deterministic real-time control. The K66 also includes a full Arm Cortex M4 Core running at 180 MHz. The full data sheet for the K66 is available [here](https://www.nxp.com/docs/en/data-sheet/K66P144M180SF5V2.pdf).
 
 The K66F was selected because of it's many features as well as broader community support. The chip is used in several other open-source hardware projects and, thus, there is a lot of open-source software available for it. Most notably, the [Teensy 3.6](https://www.pjrc.com/teensy/) development board uses the same chip and features many compatible open source software libraries provided by it's creator, [Paul Stoffregen](https://github.com/PaulStoffregen).
 
 ## Debug MCU
-In order to ease the complex burden of embedded software development, the AMMDK-CCB also features a Kinetis® K20 microcontroller configured solely to provide real-time debugging of the Tiny MCU. The Debug MCU is running OpenOCD and requires no direct programming from users.
+To facilitate development on the K66, the AMMDK-CCB also includes a Kinetis® K20 MCU as an on-chip-debugger for the K66 MCU. The K20 is running OpenOCD, exposing complete control of the K66 execution to the AMMDK Linux environment, or remote machines, via `gdb`.
 
+## Application Board
+In order to connect the K66 to arbitrary electronics peripherals, AMM Module developers will have to create a specific Application Board for their hardware, which connects to a set of connectors exposed on the AMMDK-CCB. These connectors expose most of the signals from the K66, along with power header providing a variety of power rails. An Application Board was developed for early Modules built using the AMMDK and its design and documentation are available [here](https://github.com/AdvancedModularManikin/development-kit/blob/master/AMMDK%20Motherboard%20%26%20Application%20Board.xlsx).
+
+## System on Module
+The Snapdragon 820E processor provides four 64-bit Cortex-A72-like Qualcomm Kryo cores using Arm’s big.LITTLE architecture, with two cores clocked at 2.342 GHz, and two at 1.593 GHz. It also features a Adreno 530 GPU clocked at 652.8 MHz, and a Qualcomm Hexagon 680 DSP running at 825 MHz. The chip is built using a 14nm process and will be produced through at least 2025.
+
+The Open-Q 820Pro SoM also provides a wide array of builtin technical capabilities that Module developers can leverage. These include wireless capabilities (WiFi, Bluetooth, BLE), location capabilities (GPS, GLONASS, compass), video compression (H.264 & H.265), HDMI display (exposed on AMMDK-CCB), and USB 2.0 & 3.0 (exposed on AMMDK-CCB). These features enable greatly expanded Module capabilities beyond what’s possible using a microcontroller, alone.
+
+The SoM provides the AMMDK with computational power and a Linux environment that enables several complementary features: a complete developer workstation with MCU tool-chain pre-installed, the development environment for the AMM standard-library, and the ability to run the full AMM core reference implementation with performance to spare. Taken together, users only need to connect a keyboard, mouse, & monitor in order to begin developing.
+
+## Power Delivery
+As a fully IEEE 802.3bt compliant Type 4 PD (Powered Device), the AMMDK-CCB is capable of drawing up to 100W via PoE, enabling the board to drive a wide variety of sensors and actuators, including robotics, while only requiring a single cable from a compatible PoE router. Additionally, the AMMDK-CCB can be powered via the onboard 12V DC barrel jack, or from a 12V DC power rail generated by an attached Application Board. The design goal is to provide as much flexibility and capability as feasible, all the way down to how the board is powered.
+
+
+--
+# OLD
 # AMMDK Software Overview
 
 ## AMMDK Linux
