@@ -12,7 +12,7 @@ Once `fastboot` is installed on a host computer, the AMMDK-CCB needs to be put i
 ![AMMDK MicroUSB ports](https://github.com/AdvancedModularManikin/development-kit/blob/master/diagrams/AMMDK_microUSB_ports.png)
 6. Optionally, you can connect to the serial debug UART port with your computer. The serial UART settings are 115200 8N1.
 7. Confirm the AMMDK-CCB is connected in Fastboot Mode using the `fastboot` utility.
-    * On *nix-like machine, the command is f`astboot devices`.
+    * On *nix-like machine, the command is `fastboot devices`.
     * Alternatively, the `lsusb` utility can be used and should show a device with a ‘vid:pid - name’ entry that matches “18d1:d00d – Unnamed device”.
 
 # Flashing
@@ -21,7 +21,7 @@ Once the AMMDK-CCB is booted into Fastboot Mode and connected to the host comput
 * boot-linaro-XXX.img
 * rootfs-buster-linaro-XXX.img 
 * flashall.sh
-From a *nix-like host computer, the images can be flashed by executing the flashall.sh script. (A script for Windows may be added in the future.)
+From a *nix-like host computer, the images can be flashed by executing the `flashall.sh` script. (A script for Windows may be added in the future.)
 
 After the OS images are successfully flashed onto the AMMDK-CCB, the board should automatically reboot. If it doesn’t, power cycle it manually.
 
