@@ -33,3 +33,5 @@ Application boards interface to the AMMDK main board through three electrical co
 | 40 pin GPIO connector | Harwin Inc. | M55-7004042R | 2 |
 
 The connectors are keyed, therefore orientation is critical.  See the reference image below.
+
+![Application Board Connectors](https://github.com/AdvancedModularManikin/development-kit/blob/master/application_board/Application%20Board%20Connectors.png)
