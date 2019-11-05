@@ -9,6 +9,7 @@ The dimensions of the circuit board are specified in the "application_board_outl
 
 # Mounting Holes
 The three mounting holes are 3.2 mm diameter, and must accommodate an M3 screw with a 6 mm diameter head.  Their locations are specified in the "application_board_outline" DXF and PDF files.  The spacing between the AMMDK main board and application board is 8 mm, or approximately 5/16".  The following components are known good matches for mounting the two boards together:
+
 | Component | Manufacturer | Part Number |
 | ----------|--------------|-------------|
 | Board Support Snap Lock | Essentra Components | DLMSPM-5-01 |
@@ -25,6 +26,7 @@ The AMMDK main board supplies 3.3 V, 5 V, and 12 V power rails at 5 A each to th
 
 # Electrical Connectors
 Application boards interface to the AMMDK main board through three electrical connectors: one power, and two GPIO data.  They are:
+
 | Component | Manufacturer | Part Number | Quantity |
 |-----------|--------------|-------------|----------|
 | 16 pin power connector | Hirose Electric Co Ltd. | DF11-16DP-2DSA(01) | 1 |
