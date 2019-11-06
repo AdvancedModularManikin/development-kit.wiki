@@ -17,10 +17,12 @@ Once `fastboot` is installed on a host computer, the AMMDK-CCB needs to be put i
 
 # Flashing
 Once the AMMDK-CCB is booted into Fastboot Mode and connected to the host computer, it is ready to have its OS flashed. The binary OS images downloaded from the AMMDK repository should contain the following files (where XXX is a version number):
+
 * emmc_appsboot.mbn
 * boot-linaro-XXX.img
 * rootfs-buster-linaro-XXX.img 
 * flashall.sh
+
 From a *nix-like host computer, the images can be flashed by executing the `flashall.sh` script. (A script for Windows may be added in the future.)
 
 After the OS images are successfully flashed onto the AMMDK-CCB, the board should automatically reboot. If it doesn’t, power cycle it manually.
