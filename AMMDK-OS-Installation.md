@@ -1,6 +1,8 @@
 # Warning
 **This will overwrite any data stored on the AMMDK. Be sure data is saved elsewhere before proceeding.**
 
+[OS Images](https://drive.google.com/drive/folders/11ptQZMnutk43rI1zTNH3t31d4Fl_S5NW?usp=sharing)
+
 # Fastboot
 The AMMDK uses the Android utility `fastboot` to flash OS images onto the SoM. General installation instructions for `fastboot` are available [here](https://wiki.lineageos.org/adb_fastboot_guide.html). For Linux & macOS, an easy installation tool is available [here](https://github.com/corbindavenport/nexus-tools).
 
@@ -26,7 +28,7 @@ Finally, confirm the AMMDK-CCB is connected in Fastboot Mode using the `fastboot
 * Alternatively, the `lsusb` utility can be used and should show a device with a ‘vid:pid - name’ entry that matches “18d1:d00d – Unnamed device”.
 
 # Flashing
-Once the AMMDK-CCB is booted into Fastboot Mode and connected to the host computer, it is ready to have its OS flashed. The binary OS images downloaded from the AMMDK repository should contain the following files (where XXX is a version number):
+Once the AMMDK-CCB is booted into Fastboot Mode and connected to the host computer, it is ready to have its OS flashed. The binary OS images are available [here](https://drive.google.com/drive/folders/11ptQZMnutk43rI1zTNH3t31d4Fl_S5NW?usp=sharing) and should contain the following files (where XXX is a version number):
 
 * emmc_appsboot.mbn
 * boot-linaro-XXX.img
