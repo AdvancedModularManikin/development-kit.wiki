@@ -5,7 +5,7 @@ Developing an AMM-compatible hardware module requires a significant breadth of t
 
 [AMMDK Overview](AMMDK-Overview)
 
-[AMMDK OS Installation & Upgrade](AMMDK-OS-Installation-&-Upgrade)
+[AMMDK OS Installation](AMMDK-OS-Installation)
 
 [AMMDK OS Usage](AMMDK-OS-Usage)
 
