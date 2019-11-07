@@ -1,3 +1,6 @@
+# Warning
+This will overwrite any data stored on the AMMDK. Be sure data is saved elsewhere before proceeding.
+
 # Fastboot
 The AMMDK uses the Android utility `fastboot` to flash OS images onto the SoM. General installation instructions for `fastboot` are available [here](https://wiki.lineageos.org/adb_fastboot_guide.html). For Linux & macOS, an easy installation tool is available [here](https://github.com/corbindavenport/nexus-tools).
 
@@ -35,3 +38,8 @@ From a *nix-like host computer, the images can be flashed by executing the `flas
 After the OS images are successfully flashed onto the AMMDK-CCB, the board should automatically reboot. If it doesn’t, power cycle it manually.
 
 If the host computer is also connected via serial debug UART, the boot process can be monitored without attaching a monitor directly.
+
+# Installing AMM Libraries
+After flashing the new OS, the AMM libraries, and their prerequisites, will need to be installed. This repository contains a convenience script, [`board_init.sh`](https://github.com/AdvancedModularManikin/development-kit/blob/master/board_init.sh) for this purpose. It can be easily run from the command line:
+
+`bash <(curl -s https://raw.githubusercontent.com/AdvancedModularManikin/development-kit/master/board_init.sh)` 
