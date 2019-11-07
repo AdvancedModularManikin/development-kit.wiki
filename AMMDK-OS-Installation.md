@@ -1,5 +1,5 @@
 # Warning
-This will overwrite any data stored on the AMMDK. Be sure data is saved elsewhere before proceeding.
+**This will overwrite any data stored on the AMMDK. Be sure data is saved elsewhere before proceeding.**
 
 # Fastboot
 The AMMDK uses the Android utility `fastboot` to flash OS images onto the SoM. General installation instructions for `fastboot` are available [here](https://wiki.lineageos.org/adb_fastboot_guide.html). For Linux & macOS, an easy installation tool is available [here](https://github.com/corbindavenport/nexus-tools).
