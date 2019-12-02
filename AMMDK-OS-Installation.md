@@ -12,8 +12,8 @@ Once `fastboot` is installed on a host computer, the AMMDK-CCB needs to be put i
 1. Disconnect power from AMMDK-CCB.
 2. Press & hold the Volume- button and Power button, as illustrated below.
 ![AMMDK Buttons](https://github.com/AdvancedModularManikin/development-kit/blob/master/diagrams/AMMDK_buttons.png)
-3. While simultaneously holding both buttons, reconnect power.
-4. Continue holding buttons for 10 seconds.
+3. While simultaneously holding both buttons, connect power to the DC power jack. (Power via PoE may not work.)
+4. Continue holding buttons for a few seconds.
 
 Alternatively, Fastboot mode can be triggered from the AMMDK Linux command line via `reboot bootloader`.
 
